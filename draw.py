@@ -393,7 +393,7 @@ BRIEFS = [
     ("Netanyahu case: drop charges urged", "Judges' call."),
     ("Ukraine hits Russian ships", "Off Libya; concern."),
     ("Venezuela to lift opposition bar", "Law to be repealed."),
-    ("AFP hit by cyberattack", "Platform offline."),
+    ("Hackers breach USAF cloud", "Cyber Command called in."),
     ("Serbia sets vote for 27 Dec", "After Vučić quit."),
     ("Gunmen kill 30 in Niger State", "Homes burned."),
     ("Finland extends border law", "To 2028; migration cited."),
@@ -454,18 +454,18 @@ def build():
     bw = int((W - 2 * mx - 5 * 6) / 6)
     for i, (num, cap, col) in enumerate(NUMBERS):
         x = mx + i * (bw + 6)
-        d.rectangle([x, y, x + bw, y + 54], fill=CARD_BG, outline=LINE, width=1)
+        d.rectangle([x, y, x + bw, y + 64], fill=CARD_BG, outline=LINE, width=1)
         d.rectangle([x, y, x + bw, y + 3], fill=col)
         nf = SERIF_B(24)
         nw = d.textlength(num, font=nf)
         d.text((x + (bw - nw) / 2, y + 7), num, font=nf, fill=col)
         lines = wrap(d, cap, SANS(9), bw - 10)
-        yy = y + 35
+        yy = y + 36
         for ln in lines[:2]:
             lw = d.textlength(ln, font=SANS(9))
             d.text((x + (bw - lw) / 2, yy), ln, font=SANS(9), fill=INK)
-            yy += 10
-    y += 54
+            yy += 11
+    y += 64
 
     # region bar — thin (8px) with a clear 10px white gap below the
     # numbers captions, so the bar never touches the text above it.
@@ -537,13 +537,13 @@ def build():
         cy = y + row * (ch + 5)
         d.rectangle([x, cy, x + cw, cy + ch], fill=CARD_BG, outline=LINE, width=1)
         mini_scene(d, (x + 1, cy + 1, x + cw - 1, cy + 18), kind)
-        yy = cy + 20
+        yy = cy + 19
         hlines = wrap(d, head, SANS_B(12), cw - 12)
         yy = text_block(d, x + 6, yy, hlines[:1], SANS_B(12), INK, leading=15)
         dlines = wrap(d, dek, SANS(10), cw - 12)
-        text_block(d, x + 6, yy, dlines[:1], SANS(10), (70, 70, 70), leading=12)
+        text_block(d, x + 6, yy, dlines[:1], SANS(10), (70, 70, 70), leading=11)
         tg = f"{num} · {region} — {tag}"
-        d.text((x + 6, cy + ch - 12), tg, font=SANS_B(9), fill=NAVY)
+        d.text((x + 6, cy + ch - 15), tg, font=SANS_B(9), fill=NAVY)
     y += 4 * ch + 3 * 5 + 8
 
     # bottom: map left, briefs right
@@ -554,7 +554,7 @@ def build():
     rw2 = d.textlength(rt2, font=SANS_B(10))
     d.text((W - mx - rw2, y + 2), rt2, font=SANS_B(10), fill=RED)
     y += 18
-    map_h = 100
+    map_h = 94
     d.rectangle([mx, y, 360, y + map_h], outline=LINE, width=1)
     draw_map(d, (mx + 1, y + 1, 359, y + map_h - 1), MARKERS)
     # briefs in 2 columns of 10
@@ -568,7 +568,7 @@ def build():
         d.text((x + 18, yy), head, font=SANS_B(10), fill=INK)
         hw = d.textlength(head, font=SANS_B(10))
         d.text((x + 18 + hw + 4, yy), tail, font=SANS(10), fill=(70, 70, 70))
-    y += 137  # briefs (10 rows x 13px) are the long pole here, not the map
+    y += 133  # briefs (10 rows x 13px) are the long pole here, not the map
 
     # DATE CHECK box (38 tall; text 11pt so it reads, 2 lines max)
     d.rectangle([mx, y, W - mx, y + 38], outline=RED, width=2)
