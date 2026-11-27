@@ -431,24 +431,24 @@ def build():
     tw = d.textlength(t, font=SANS_B(10))
     d.text(((W - tw) / 2, 3), t, font=SANS_B(10), fill=(255, 255, 255))
 
-    # masthead
-    d.rectangle([0, 16, W, 104], fill=NAVY)
-    d.text((mx, 30), "THE WORLD IN ONE DAY", font=SERIF_B(46), fill=(255, 255, 255))
+    # masthead (kept compact so the bottom has room: title 40pt, date 17pt)
+    d.rectangle([0, 16, W, 92], fill=NAVY)
+    d.text((mx, 26), "THE WORLD IN ONE DAY", font=SERIF_B(40), fill=(255, 255, 255))
     dt = "FRIDAY 27 NOVEMBER 2026"
-    dw = d.textlength(dt, font=SANS_B(19))
-    d.text((W - mx - dw, 30), dt, font=SANS_B(19), fill=(255, 210, 90))
+    dw = d.textlength(dt, font=SANS_B(17))
+    d.text((W - mx - dw, 28), dt, font=SANS_B(17), fill=(255, 210, 90))
     st = "35 STORIES  ·  ONE PAGE"
     sw = d.textlength(st, font=SANS_B(11))
-    d.text((W - mx - sw, 56), st, font=SANS_B(11), fill=(200, 210, 230))
-    d.rectangle([0, 104, W, 107], fill=RED)
+    d.text((W - mx - sw, 50), st, font=SANS_B(11), fill=(200, 210, 230))
+    d.rectangle([0, 92, W, 95], fill=RED)
 
     # ticker
     tick = ("NOR'EASTER BLACKS OUT 900,000  —  KUWAIT STRIKE KILLS 2  —  "
             "155 DRONES OVER UKRAINE")
-    d.text((mx, 111), tick, font=SANS_B(11), fill=RED)
+    d.text((mx, 99), tick, font=SANS_B(11), fill=RED)
 
     # THE DAY IN NUMBERS
-    y = 130
+    y = 116
     d.text((mx, y), "THE DAY IN NUMBERS", font=SANS_B(11), fill=NAVY)
     y += 16
     bw = int((W - 2 * mx - 5 * 6) / 6)
@@ -477,8 +477,8 @@ def build():
         rx += seg
     labels = "  ·  ".join(f"{n} {c}" for n, c, _ in REGIONS)
     lw = d.textlength(labels, font=SANS_B(10))
-    d.text(((W - lw) / 2, y + 18), labels, font=SANS_B(10), fill=INK)
-    y += 30
+    d.text(((W - lw) / 2, y + 16), labels, font=SANS_B(10), fill=INK)
+    y += 26
 
     # THE DAY IN UTC
     d.text((mx, y), "THE DAY IN UTC", font=SANS_B(11), fill=NAVY)
@@ -487,20 +487,20 @@ def build():
     for i, (tm, txt) in enumerate(TIMELINE):
         x = mx + i * slot
         d.text((x, y), tm, font=SANS_B(11), fill=RED)
-        lines = wrap(d, txt, SANS(9), slot - 8)
-        text_block(d, x, y + 13, lines[:2], SANS(9), INK, leading=11)
+        lines = wrap(d, txt, SANS(10), slot - 8)
+        text_block(d, x, y + 13, lines[:2], SANS(10), INK, leading=12)
         if i:
-            d.line([x - 4, y, x - 4, y + 26], fill=(180, 180, 180), width=1)
-    y += 34
+            d.line([x - 4, y, x - 4, y + 30], fill=(180, 180, 180), width=1)
+    y += 38
 
     # 3 large features
     fw = int((W - 2 * mx - 2 * 8) / 3)
     fy = y
     for i, (kind, num, region, tag, head, dek, src) in enumerate(FEATURES):
         x = mx + i * (fw + 8)
-        d.rectangle([x, fy, x + fw, fy + 232], fill=CARD_BG, outline=LINE, width=1)
-        feature_scene(d, (x + 1, fy + 1, x + fw - 1, fy + 105), kind)
-        yy = fy + 110
+        d.rectangle([x, fy, x + fw, fy + 224], fill=CARD_BG, outline=LINE, width=1)
+        feature_scene(d, (x + 1, fy + 1, x + fw - 1, fy + 100), kind)
+        yy = fy + 105
         d.text((x + 8, yy), f"{num}  ·  {region}", font=SANS_B(10), fill=NAVY)
         tw2 = d.textlength(tag, font=SANS_B(9))
         d.rectangle([x + fw - tw2 - 14, yy - 1, x + fw - 8, yy + 11],
@@ -509,39 +509,39 @@ def build():
         d.text((x + fw - tw2 - 11, yy), tag, font=SANS_B(9), fill=(255, 255, 255))
         yy += 15
         lines = wrap(d, head, SERIF_B(20), fw - 16)
-        yy = text_block(d, x + 8, yy, lines[:3], SERIF_B(20), INK, leading=22)
+        yy = text_block(d, x + 8, yy, lines[:3], SERIF_B(20), INK, leading=20)
         yy += 2
         dlines = wrap(d, dek, SANS(11), fw - 16)
-        yy = text_block(d, x + 8, yy, dlines[:3], SANS(11), INK, leading=13)
-        d.text((x + 8, fy + 218), src, font=SANS(9), fill=GREY)
-    y = fy + 238
+        yy = text_block(d, x + 8, yy, dlines[:3], SANS(11), INK, leading=12)
+        d.text((x + 8, fy + 208), src, font=SANS(9), fill=(70, 70, 70))
+    y = fy + 227
 
     # 12 cards header
     d.text((mx, y), "AROUND THE WORLD", font=SERIF_B(16), fill=NAVY)
     rt = "12 STORIES"
     rw = d.textlength(rt, font=SANS_B(11))
     d.text((W - mx - rw, y + 3), rt, font=SANS_B(11), fill=RED)
-    y += 20
+    y += 18
     d.line([mx, y, W - mx, y], fill=NAVY, width=2)
-    y += 6
+    y += 5
 
     # 12 cards, 3 cols x 4 rows
     cw = int((W - 2 * mx - 2 * 8) / 3)
-    ch = 64
+    ch = 62
     for i, (kind, num, region, tag, head, dek) in enumerate(CARDS):
         row, col = divmod(i, 3)
         x = mx + col * (cw + 8)
-        cy = y + row * (ch + 6)
+        cy = y + row * (ch + 5)
         d.rectangle([x, cy, x + cw, cy + ch], fill=CARD_BG, outline=LINE, width=1)
-        mini_scene(d, (x + 1, cy + 1, x + cw - 1, cy + 19), kind)
-        yy = cy + 22
+        mini_scene(d, (x + 1, cy + 1, x + cw - 1, cy + 18), kind)
+        yy = cy + 20
         hlines = wrap(d, head, SANS_B(12), cw - 12)
-        yy = text_block(d, x + 6, yy, hlines[:1], SANS_B(12), INK, leading=14)
+        yy = text_block(d, x + 6, yy, hlines[:1], SANS_B(12), INK, leading=15)
         dlines = wrap(d, dek, SANS(10), cw - 12)
-        text_block(d, x + 6, yy, dlines[:1], SANS(10), GREY, leading=11)
+        text_block(d, x + 6, yy, dlines[:1], SANS(10), (70, 70, 70), leading=12)
         tg = f"{num} · {region} — {tag}"
-        d.text((x + 6, cy + ch - 12), tg, font=SANS_B(8), fill=NAVY)
-    y += 4 * ch + 3 * 6 + 8
+        d.text((x + 6, cy + ch - 12), tg, font=SANS_B(9), fill=NAVY)
+    y += 4 * ch + 3 * 5 + 8
 
     # bottom: map left, briefs right
     d.text((mx, y), "WHERE IT HAPPENED", font=SERIF_B(13), fill=NAVY)
@@ -551,7 +551,7 @@ def build():
     rw2 = d.textlength(rt2, font=SANS_B(10))
     d.text((W - mx - rw2, y + 2), rt2, font=SANS_B(10), fill=RED)
     y += 18
-    map_h = 108
+    map_h = 100
     d.rectangle([mx, y, 360, y + map_h], outline=LINE, width=1)
     draw_map(d, (mx + 1, y + 1, 359, y + map_h - 1), MARKERS)
     # briefs in 2 columns of 10
@@ -560,31 +560,31 @@ def build():
         col = i // 10
         row = i % 10
         x = bx + col * (bw2 + 8)
-        yy = y + row * 12
+        yy = y + row * 13
         d.text((x, yy), f"{i + 1}.", font=SANS_B(10), fill=RED)
         d.text((x + 18, yy), head, font=SANS_B(10), fill=INK)
         hw = d.textlength(head, font=SANS_B(10))
-        d.text((x + 18 + hw + 4, yy), tail, font=SANS(10), fill=GREY)
-    y += map_h + 8
+        d.text((x + 18 + hw + 4, yy), tail, font=SANS(10), fill=(70, 70, 70))
+    y += 137  # briefs (10 rows x 13px) are the long pole here, not the map
 
-    # DATE CHECK box
-    d.rectangle([mx, y, W - mx, y + 40], outline=RED, width=2)
-    d.text((mx + 8, y + 4), "DATE CHECK", font=SANS_B(11), fill=RED)
+    # DATE CHECK box (38 tall; text 11pt so it reads, 2 lines max)
+    d.rectangle([mx, y, W - mx, y + 38], outline=RED, width=2)
+    d.text((mx + 8, y + 3), "DATE CHECK", font=SANS_B(11), fill=RED)
     chk = ("Every story on this page was reported on Friday 27 November 2026. "
            "Wires read to 22:00 UTC. Figures as reported Friday: 900,000 without "
            "power, 155 drones, 12,021 Ebola cases. No story predates 13 November 2026.")
-    clines = wrap(d, chk, SANS(10), W - 2 * mx - 120)
-    text_block(d, mx + 108, y + 4, clines[:2], SANS(10), INK, leading=12)
-    y += 42
+    clines = wrap(d, chk, SANS(11), W - 2 * mx - 120)
+    text_block(d, mx + 108, y + 3, clines[:2], SANS(11), INK, leading=13)
+    y += 44
 
-    # footer
+    # footer (10pt, darker grey so it reads; must end well inside the canvas)
     foot = ("CONFIRMED = NAMED SOURCE REPORTS IT  ·  REPORTED = WIRE-REPORTED, NOT YET "
             "CONFIRMED  ·  CLAIM = ONE SIDE'S ACCOUNT, CONTESTED")
-    fw3 = d.textlength(foot, font=SANS(9))
-    d.text(((W - fw3) / 2, y), foot, font=SANS(9), fill=GREY)
+    fw3 = d.textlength(foot, font=SANS(10))
+    d.text(((W - fw3) / 2, y), foot, font=SANS(10), fill=(70, 70, 70))
     srcs = "SOURCES: REUTERS · BBC · AP · AL JAZEERA · CNN · WSJ · NYT — SCENES ARE DRAWN ILLUSTRATIONS OF REPORTED EVENTS, NOT PHOTOGRAPHS"
-    sw3 = d.textlength(srcs, font=SANS(9))
-    d.text(((W - sw3) / 2, y + 12), srcs, font=SANS(9), fill=GREY)
+    sw3 = d.textlength(srcs, font=SANS(10))
+    d.text(((W - sw3) / 2, y + 13), srcs, font=SANS(10), fill=(70, 70, 70))
 
     out = "/home/hatch/workspace/makefun/news-image-20261126-v2-entry/entry.png"
     img.save(out, optimize=True)
