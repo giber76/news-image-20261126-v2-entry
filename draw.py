@@ -467,17 +467,20 @@ def build():
             yy += 10
     y += 54
 
-    # region bar
+    # region bar — thin (8px) with a clear 10px white gap below the
+    # numbers captions, so the bar never touches the text above it.
+    # The total advance stays 26px, so nothing below moves.
+    bar_y = y + 10
     total = sum(c for _, c, _ in REGIONS)
     rx = mx
     bar_w = W - 2 * mx
     for name, count, col in REGIONS:
         seg = bar_w * count / total
-        d.rectangle([rx, y, rx + seg - 1, y + 14], fill=col)
+        d.rectangle([rx, bar_y, rx + seg - 1, bar_y + 8], fill=col)
         rx += seg
     labels = "  ·  ".join(f"{n} {c}" for n, c, _ in REGIONS)
     lw = d.textlength(labels, font=SANS_B(10))
-    d.text(((W - lw) / 2, y + 16), labels, font=SANS_B(10), fill=INK)
+    d.text(((W - lw) / 2, bar_y + 10), labels, font=SANS_B(10), fill=INK)
     y += 26
 
     # THE DAY IN UTC
